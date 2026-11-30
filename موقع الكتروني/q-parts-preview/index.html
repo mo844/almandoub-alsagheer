@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c2c">
+  <meta name="description" content="معاينة أولية لمتجر Q Parts Qatar لقطع غيار السيارات.">
+  <title>Q Parts Qatar | معاينة المتجر</title>
+  <style>
+    :root {
+      --navy: #111c2c;
+      --blue: #1769e0;
+      --orange: #ff7b3d;
+      --ink: #1b2737;
+      --muted: #718096;
+      --line: #e8edf3;
+      --soft: #f5f7fa;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .announcement { padding: 8px 0; color: #e8eef8; background: var(--navy); font-size: 13px; }
+    .announcement .container { display: flex; justify-content: space-between; gap: 15px; }
+    header { border-bottom: 1px solid var(--line); background: #fff; }
+    .header-row { min-height: 86px; display: flex; align-items: center; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .brand-text { font-size: 18px; font-weight: 900; line-height: 1.15; direction: ltr; text-align: left; }
+    .brand-text small { display: block; margin-top: 5px; color: var(--blue); font-size: 12px; letter-spacing: 2px; }
+    .search { height: 46px; flex: 1; display: flex; border: 1px solid #dfe5ec; border-radius: 9px; overflow: hidden; }
+    .search input { width: 100%; padding: 0 15px; border: 0; outline: 0; }
+    .search button { width: 54px; flex: 0 0 54px; border: 0; color: #fff; background: var(--blue); cursor: pointer; font-size: 20px; }
+    .help { flex-shrink: 0; font-size: 14px; font-weight: 700; }
+    .help small { display: block; color: var(--muted); font-weight: 400; }
+    nav { border-bottom: 1px solid var(--line); }
+    .nav-row { min-height: 50px; display: flex; align-items: center; gap: 27px; font-size: 14px; }
+    .nav-row a:first-child { color: var(--blue); font-weight: 800; }
+    .nav-row .grow { flex: 1; }
+    .delivery { color: var(--muted); }
+
+    .hero {
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 82% 100%, #21416b 0, transparent 38%),
+        linear-gradient(115deg, #101a29, #172b44);
+    }
+    .hero-inner { min-height: 385px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .hero-copy { max-width: 610px; padding: 54px 0; }
+    .eyebrow { color: #9dc5ff; font-weight: 700; font-size: 14px; }
+    h1 { margin: 12px 0 15px; font-size: clamp(32px, 5vw, 52px); line-height: 1.22; }
+    .hero-copy p { max-width: 555px; margin: 0 0 25px; color: #d3deec; font-size: 16px; }
+    .primary {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--orange);
+      font-weight: 800;
+    }
+    .gear-art {
+      width: 315px;
+      height: 270px;
+      flex: 0 0 315px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      background: radial-gradient(circle, #31527c66, #101a2900 70%);
+    }
+    .gear-art svg { width: 170px; height: 170px; color: #b7d5ff; }
+
+    .catalog { padding: 48px 0 56px; background: var(--soft); }
+    .section-title { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    h2 { margin: 0; font-size: 25px; }
+    .section-title p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .section-title a { color: var(--blue); font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .category {
+      min-height: 150px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .category:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #152b4612; }
+    .category-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--blue); background: #edf4ff; font-size: 23px; }
+    .category h3 { margin: 12px 0 3px; font-size: 16px; }
+    .category p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .service-strip { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .service-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; }
+    .service-icon { color: var(--blue); font-size: 22px; }
+    .service small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+    footer { padding: 25px 0; color: #d7e1ef; background: var(--navy); font-size: 13px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    footer strong { color: #fff; direction: ltr; display: inline-block; }
+    .preview-note { padding: 10px 15px; color: #5a4100; background: #fff2c9; text-align: center; font-size: 13px; }
+
+    @media (max-width: 720px) {
+      .container { width: min(100% - 28px, 540px); }
+      .announcement .container { justify-content: center; text-align: center; }
+      .announcement span:last-child, .help, .delivery { display: none; }
+      .header-row { min-height: 0; padding: 14px 0; flex-wrap: wrap; gap: 14px; }
+      .brand-icon { width: 42px; height: 42px; }
+      .brand-text { font-size: 16px; }
+      .search { order: 2; flex: 0 0 100%; }
+      .nav-row { gap: 20px; overflow-x: auto; white-space: nowrap; }
+      .hero-inner { min-height: 0; }
+      .hero-copy { padding: 42px 0; }
+      .gear-art { display: none; }
+      .hero-copy p { font-size: 15px; }
+      .catalog { padding: 34px 0 40px; }
+      .section-title { align-items: start; flex-direction: column; }
+      .categories { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .category { min-height: 138px; padding: 15px; }
+      .service-items { grid-template-columns: 1fr 1fr; gap: 16px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">
+    <div class="container">
+      <span>Q Parts Qatar — معاينة أولية لمتجر قطع الغيار</span>
+      <span>توصيل داخل قطر</span>
+    </div>
+  </div>
+  <header>
+    <div class="container header-row">
+      <a class="brand" href="#home" aria-label="Q Parts Qatar - الرئيسية">
+        <span class="brand-icon">Q</span>
+        <span class="brand-text">Q PARTS<small>QATAR</small></span>
+      </a>
+      <form class="search" role="search" onsubmit="return false">
+        <input type="search" aria-label="ابحث عن قطعة" placeholder="ابحث عن قطعة، ماركة أو رقم القطعة">
+        <button type="submit" aria-label="بحث">⌕</button>
+      </form>
+      <div class="help">تحتاج مساعدة؟<small>تواصل معنا للاستفسار عن القطع</small></div>
+    </div>
+  </header>
+  <nav aria-label="القائمة الرئيسية">
+    <div class="container nav-row">
+      <a href="#home">الرئيسية</a>
+      <a href="#parts">الأقسام</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">تواصل معنا</a>
+      <span class="grow"></span>
+      <span class="delivery">خدمة في جميع أنحاء قطر</span>
+    </div>
+  </nav>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">قطع غيار السيارات في قطر</span>
+          <h1>قطعتك المناسبة،<br>بكل سهولة.</h1>
+          <p>ابحث عن قطع غيار سيارتك أو تواصل معنا لمساعدتك في العثور على القطعة المناسبة. تجربة سهلة وخدمة محلية في قطر.</p>
+          <a class="primary" href="#parts">اكتشف الأقسام <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="gear-art" aria-hidden="true">
+          <svg viewBox="0 0 160 160" fill="none">
+            <path d="M66 14h28l4 15a54 54 0 0 1 11 5l13-8 20 20-8 13a54 54 0 0 1 5 11l15 4v28l-15 4a54 54 0 0 1-5 11l8 13-20 20-13-8a54 54 0 0 1-11 5l-4 15H66l-4-15a54 54 0 0 1-11-5l-13 8-20-20 8-13a54 54 0 0 1-5-11l-15-4V74l15-4a54 54 0 0 1 5-11l-8-13 20-20 13 8a54 54 0 0 1 11-5l4-15Z" transform="translate(0 -5) scale(.95)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="76" cy="76" r="25" stroke="currentColor" stroke-width="7"/>
+            <circle cx="76" cy="76" r="8" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class="catalog" id="parts">
+      <div class="container">
+        <div class="section-title">
+          <div><h2>تسوّق حسب القسم</h2><p>اختر الفئة المناسبة للعثور على ما تحتاجه.</p></div>
+          <a href="#contact">لم تجد القطعة؟ تواصل معنا</a>
+        </div>
+        <div class="categories">
+          <a class="category" href="#contact"><span class="category-icon">⚙</span><h3>قطع المحرك</h3><p>مكونات وأجزاء المحرك</p></a>
+          <a class="category" href="#contact"><span class="category-icon">▣</span><h3>البطاريات</h3><p>اختر البطارية المناسبة لسيارتك</p></a>
+          <a class="category" href="#contact"><span class="category-icon">◉</span><h3>الإطارات</h3><p>خيارات لمقاسات متعددة</p></a>
+          <a class="category" href="#contact"><span class="category-icon">⌁</span><h3>الزيوت والفلاتر</h3><p>مستلزمات الصيانة الدورية</p></a>
+        </div>
+      </div>
+    </section>
+    <section class="service-strip" id="about">
+      <div class="container service-items">
+        <div class="service"><span class="service-icon">✓</span><span>مساعدة في الاختيار<small>أخبرنا بنوع سيارتك</small></span></div>
+        <div class="service"><span class="service-icon">↗</span><span>توصيل داخل قطر<small>تفاصيل التوصيل عند الطلب</small></span></div>
+        <div class="service"><span class="service-icon">◎</span><span>تواصل مباشر<small>اسأل عن القطعة التي تبحث عنها</small></span></div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="container footer-row">
+      <strong>Q PARTS QATAR</strong>
+      <span>تواصل معنا لإضافة رقم الهاتف ووسائل التواصل المعتمدة.</span>
+      <span>© Q Parts Qatar</span>
+    </div>
+  </footer>
+  <div class="preview-note">هذه معاينة تصميم أولية وليست متجرًا منشورًا؛ البحث والطلبات والتواصل غير مفعّلة بعد.</div>
+</body>
+</html>

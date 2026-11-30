@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3a">
+  <meta name="description" content="المندوب الصغير لتخليص المعاملات — متابعة معاملاتك وإنجازها بخطوات واضحة وتواصل مباشر.">
+  <title>المندوب الصغير لتخليص المعاملات</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="المندوب الصغير - الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="logo-mark.jpg" alt="">
+        </span>
+        <span class="brand-copy"><strong>المندوب الصغير</strong><small>لتخليص المعاملات</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="القائمة الرئيسية">
+        <a href="#services">خدماتنا</a>
+        <a href="#steps">كيف نعمل</a>
+        <a href="#payment">الدفع</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a class="nav-cta" href="#request">اطلب خدمتك <span aria-hidden="true">←</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> معاملاتك.. بمتابعة أسهل</span>
+          <h1>خلّص معاملاتك<br><span>بكل وضوح وراحة.</span></h1>
+          <p>نساعدك في متابعة إجراءاتك وتجهيز متطلباتها، خطوة بخطوة — مع تواصل مباشر وتحديثات واضحة من البداية.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#request">اطلب متابعة معاملتك <span aria-hidden="true">←</span></a>
+            <a class="button button-quiet" href="#services">اكتشف خدماتنا</a>
+          </div>
+          <div class="hero-note">
+            <span class="note-icon" aria-hidden="true">✓</span>
+            <span>نعرض عليك المتطلبات والتكلفة قبل البدء</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="تصميم توضيحي لمتابعة المعاملات">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-spark spark-one">✦</div>
+          <div class="art-spark spark-two">✦</div>
+          <div class="document-card">
+            <div class="document-top"><span class="document-icon">م</span><span class="document-menu">•••</span></div>
+            <div class="document-label">حالة المعاملة</div>
+            <div class="document-title">طلبك قيد المتابعة</div>
+            <div class="progress-track"><span></span></div>
+            <div class="progress-labels"><span>تم الاستلام</span><span>جارٍ الإنجاز</span></div>
+            <div class="document-divider"></div>
+            <div class="document-bottom"><span class="status-dot"></span><span>سنوافيك بأي تحديث</span><span class="status-check">✓</span></div>
+          </div>
+          <div class="floating-card">
+            <span class="floating-check">✓</span>
+            <span><strong>خطوات واضحة</strong><small>من الطلب حتى الإتمام</small></span>
+          </div>
+          <div class="art-caption"><span>متابعة</span><span class="caption-line"></span><span>إنجاز</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom container">
+        <span>خدمات متابعة المعاملات في قطر</span>
+        <span class="hero-bottom-line"></span>
+        <span>تواصل مباشر • تكلفة واضحة • دفع آمن</span>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="مميزات الخدمة">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">01</span><span><strong>وضوح من البداية</strong><small>نعرفك بالخطوات والمتطلبات</small></span></div>
+        <div class="trust-item"><span class="trust-icon">02</span><span><strong>متابعة مباشرة</strong><small>تواصل سهل حول طلبك</small></span></div>
+        <div class="trust-item"><span class="trust-icon">03</span><span><strong>دفع موثوق</strong><small>عبر رابط دفع من مزود معتمد</small></span></div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow eyebrow-dark">خدماتنا</span><h2>مساندة عملية، <span>بلا تعقيد.</span></h2></div>
+          <p>أخبرنا بما تحتاجه، وسنوضح لك إمكانية المتابعة والمتطلبات والتكلفة قبل البدء.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-icon icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M8 5h11l5 5v17H8V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 5v6h6M12 16h8M12 20h8M12 24h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="card-index">01</span>
+            <h3>تجهيز المعاملات</h3>
+            <p>مراجعة المعلومات والمستندات المطلوبة وترتيبها قبل تقديم الطلب.</p>
+            <a href="#request" class="card-link">اطلب الخدمة <span aria-hidden="true">←</span></a>
+          </article>
+          <article class="service-card">
+            <span class="service-icon icon-gold" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="1.7"/><path d="m20 20 6 6M11 14h6M14 11v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="card-index">02</span>
+            <h3>متابعة الإجراءات</h3>
+            <p>مساندة في متابعة حالة الطلب والتعرّف على الخطوة التالية.</p>
+            <a href="#request" class="card-link">اطلب الخدمة <span aria-hidden="true">←</span></a>
+          </article>
+          <article class="service-card">
+            <span class="service-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><rect x="5" y="7" width="22" height="19" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M5 13h22M10 19h5M10 22h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="card-index">03</span>
+            <h3>تعبئة النماذج</h3>
+            <p>مساعدة في تعبئة النماذج وفق المعلومات التي تزودنا بها.</p>
+            <a href="#request" class="card-link">اطلب الخدمة <span aria-hidden="true">←</span></a>
+          </article>
+          <article class="service-card">
+            <span class="service-icon icon-coral" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><rect x="6" y="7" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M11 5v5M21 5v5M6 13h20M11 18h3M18 18h3M11 22h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="card-index">04</span>
+            <h3>حجز المواعيد</h3>
+            <p>مساعدة في البحث عن المواعيد المتاحة وحجزها عند الحاجة.</p>
+            <a href="#request" class="card-link">اطلب الخدمة <span aria-hidden="true">←</span></a>
+          </article>
+        </div>
+        <p class="service-disclaimer">تختلف إمكانية تقديم الخدمة حسب نوع المعاملة ومتطلباتها والجهة المختصة.</p>
+      </div>
+    </section>
+
+    <section class="steps-section" id="steps">
+      <div class="container steps-layout">
+        <div class="steps-intro">
+          <span class="eyebrow">كيف نعمل</span>
+          <h2>ثلاث خطوات<br><span>وتعرف وين وصل طلبك.</span></h2>
+          <p>لا تبدأ أي خدمة قبل معرفة المطلوب والتكلفة. وإذا تعذّر تنفيذ طلبك، نوضح لك ذلك قبل الدفع.</p>
+          <a class="text-link" href="#request">ابدأ بطلبك الآن <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="steps-list">
+          <article class="step-item"><span class="step-number">01</span><div><h3>أرسل تفاصيل طلبك</h3><p>اختر نوع المعاملة واكتب نبذة مختصرة عنها.</p></div></article>
+          <article class="step-item"><span class="step-number">02</span><div><h3>نراجع ونوضح لك</h3><p>نؤكد إمكانية المساعدة والمتطلبات والتكلفة قبل البدء.</p></div></article>
+          <article class="step-item"><span class="step-number">03</span><div><h3>تابع وادفع بأمان</h3><p>بعد موافقتك، نرسل رابط دفع آمن ونبقيك على اطلاع.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section payment-section" id="payment">
+      <div class="container payment-card">
+        <div class="payment-copy">
+          <span class="eyebrow eyebrow-dark">الدفع بكل اطمئنان</span>
+          <h2>رابط دفع آمن،<br><span>بعد اعتماد التكلفة.</span></h2>
+          <p>نحدد تكلفة الخدمة معك قبل البدء. بعد موافقتك، ننشئ رابط فاتورة خاصًا بطلبك عبر MyFatoorah ونرسله إليك على واتساب — ولا نطلب بيانات بطاقتك في المحادثات.</p>
+          <a class="button button-primary" href="#request">اطلب الخدمة واستلم رابطك <span aria-hidden="true">←</span></a>
+          <p class="payment-status">سيتم تفعيل الدفع بعد اعتماد حساب التاجر لدى MyFatoorah.</p>
+        </div>
+        <div class="payment-visual" aria-hidden="true">
+          <div class="payment-orb"></div>
+          <div class="secure-card">
+            <div class="secure-card-top"><span class="secure-mark">✓</span><span>دفع إلكتروني</span></div>
+            <div class="secure-amount">رابط آمن <span>↗</span></div>
+            <div class="secure-divider"></div>
+            <div class="secure-provider"><span class="secure-lock">⌑</span><span>صفحة دفع مستضافة من MyFatoorah</span></div>
+          </div>
+          <span class="payment-spark">✦</span>
+        </div>
+      </div>
+      <div class="container payment-footnote"><span aria-hidden="true">ⓘ</span> لا تُرسل أي مبالغ قبل استلام عرض التكلفة ورابط الدفع الرسمي.</div>
+    </section>
+
+    <section class="faq-section section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro"><span class="eyebrow eyebrow-dark">أسئلة شائعة</span><h2>قبل ما تبدأ،<br><span>هذه إجابات سريعة.</span></h2><p>إذا لم تجد إجابتك، أرسل تفاصيل استفسارك وسنوضح لك.</p></div>
+        <div class="faq-list">
+          <details><summary>هل أنتم جهة حكومية؟<span aria-hidden="true">＋</span></summary><p>لا، «المندوب الصغير» خدمة مساندة مستقلة، ولسنا جهة حكومية أو ممثلًا رسميًا لأي جهة.</p></details>
+          <details><summary>هل يمكن ضمان قبول المعاملة؟<span aria-hidden="true">＋</span></summary><p>لا يمكن ضمان قرار الجهة المختصة أو مدة إنجازها. نساعد في المتابعة وتجهيز المتطلبات بحسب المعلومات المتاحة.</p></details>
+          <details><summary>متى أدفع؟<span aria-hidden="true">＋</span></summary><p>بعد مراجعة طلبك وإبلاغك بالتكلفة وموافقتك عليها، يصلك رابط فاتورة خاص بطلبك من MyFatoorah عبر واتساب، بعد تفعيل حساب التاجر.</p></details>
+          <details><summary>هل تشمل التكلفة رسوم الجهات الرسمية؟<span aria-hidden="true">＋</span></summary><p>تُوضح أي رسوم حكومية أو رسوم خارجية بشكل منفصل قبل الدفع، ولا تُضاف أي مبالغ دون إبلاغك.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="request-section" id="request">
+      <div class="container request-layout">
+        <div class="request-copy">
+          <span class="eyebrow">ابدأ من هنا</span>
+          <h2>طلبك يبدأ<br><span>برسالة بسيطة.</span></h2>
+          <p>املأ البيانات الأساسية، وسنفتح لك رسالة جاهزة لمراجعتها وإرسالها عبر واتساب.</p>
+          <div class="request-promise"><span>✓</span><span>لن نبدأ قبل توضيح المتطلبات والتكلفة</span></div>
+          <div class="request-location">
+            <span class="location-label"><span aria-hidden="true">⌖</span> المنتزه، الدوحة</span>
+            <a class="map-link" href="https://maps.app.goo.gl/RNcjSUMYrgSvv8uJ8" target="_blank" rel="noopener noreferrer">عرض الموقع على خرائط Google <span aria-hidden="true">↗</span></a>
+            <span class="currency-label">قطر <span class="location-divider">•</span> الريال القطري (QAR)</span>
+          </div>
+        </div>
+        <form class="request-form" id="request-form">
+          <div class="form-heading"><span>نموذج طلب خدمة</span><span class="required-note">الحقول بعلامة * مطلوبة</span></div>
+          <label for="customer-name">الاسم الكامل <span>*</span></label>
+          <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك" required maxlength="100">
+          <label for="customer-phone">رقم واتساب للتواصل <span>*</span></label>
+          <input id="customer-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+974 0000 0000" required maxlength="30">
+          <label for="service-type">نوع الخدمة <span>*</span></label>
+          <select id="service-type" name="service" required>
+            <option value="" selected disabled>اختر نوع المعاملة</option>
+            <option>تجهيز معاملة أو مستندات</option>
+            <option>متابعة إجراء أو طلب</option>
+            <option>تعبئة نموذج</option>
+            <option>حجز موعد</option>
+            <option>استفسار آخر</option>
+          </select>
+          <label for="request-details">تفاصيل مختصرة <span class="optional-note">(اختياري)</span></label>
+          <textarea id="request-details" name="details" rows="3" maxlength="1000" placeholder="ما المعاملة التي تحتاج مساعدة فيها؟ لا تكتب أرقامًا سرية أو بيانات بطاقات."></textarea>
+          <label class="consent-row"><input type="checkbox" name="consent" required><span>أوافق على استخدام بياناتي للرد على هذا الطلب فقط.</span></label>
+          <button class="button button-primary form-submit" type="submit">متابعة عبر واتساب <span aria-hidden="true">←</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="privacy-note">لا ترفق مستندات حساسة في هذه المرحلة. سنوضح لك طريقة إرسال المستندات عند الحاجة.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="logo-mark.jpg" alt="">
+        </span>
+        <span class="brand-copy"><strong>المندوب الصغير</strong><small>لتخليص المعاملات</small></span>
+      </a>
+      <p>خدمات مساندة ومتابعة للمعاملات، بتواصل واضح وخطوات مرتبة.</p>
+      <a class="footer-email" href="mailto:mbbaa75@gmail.com">mbbaa75@gmail.com</a>
+      <a class="footer-link" href="#request">اطلب خدمتك <span aria-hidden="true">←</span></a>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="current-year"></span> المندوب الصغير لتخليص المعاملات</span>
+      <span class="legal-note">خدمة مستقلة وليست جهة حكومية. تخضع المعاملات لمتطلبات وقرارات الجهات المختصة.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المندوب الصغير - خدمات توصيل سريعة وآمنة</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- إضافة خط قاهري من جوجل لجعل الخطوط تبدو احترافية -->
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <!-- القائمة العلوية -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">المندوب الصغير 📦</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact" class="btn-nav">اطلب الآن</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (البانر) -->
+    <section id="home" class="hero-section">
+        <div class="container hero-content">
+            <h1>توصيل سريع، آمن، وموثوق!</h1>
+            <p>مع "المندوب الصغير"، طلباتك وأغراضك تصل إلى أي مكان في أسرع وقت وبأعلى أمان.</p>
+            <a href="#contact" class="btn-main">اطلب مندوبك الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>🚀 توصيل سريع</h3>
+                    <p>نصل إليك في دقائق لتوصيل طلباتك المستعجلة بأسرع وقت ممكن.</p>
+                </div>
+                <div class="service-card">
+                    <h3>🔒 أمان تام</h3>
+                    <p>نضمن لك سلامة الشحنات والطرود من الباب إلى الباب.</p>
+                </div>
+                <div class="service-card">
+                    <h3>💰 أسعار تنافسية</h3>
+                    <p>أفضل جودة خدمة توصيل وبأسعار تناسب الجميع وبدون تكاليف خفية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل والطلب -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">طلب مندوب</h2>
+            <p>املأ النموذج التالي وسيتواصل معك المندوب فوراً:</p>
+            <form class="contact-form">
+                <input type="text" placeholder="الاسم الكامل" required>
+                <input type="tel" placeholder="رقم الجوال" required>
+                <input type="text" placeholder="عنوان الاستلام" required>
+                <input type="text" placeholder="عنوان التوصيل" required>
+                <textarea placeholder="تفاصيل الطلب أو الأغراض..." rows="4"></textarea>
+                <button type="submit" class="btn-submit">إرسال الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <p>جميع الحقوق محفوظة © لـ <strong>المندوب الصغير</strong> 2026</p>
+    </footer>
+
+</body>
+</html>
