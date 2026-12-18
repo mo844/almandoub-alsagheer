@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2858">
+  <title>لوحة تحكم | المندوب الصغير</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <section class="admin-login" id="admin-login">
+    <form class="login-card" id="login-form">
+      <img src="logo-mark.jpg" alt="المندوب الصغير">
+      <span class="panel-kicker">منطقة الإدارة</span>
+      <h1>تسجيل دخول المشرفين</h1>
+      <p>هذه المنطقة مخصصة لمديري الموقع والمشرفين فقط.</p>
+      <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required></label>
+      <label class="password-label">كلمة المرور
+        <span class="password-field">
+          <input name="password" type="password" autocomplete="current-password" required>
+          <button id="toggle-password" type="button" aria-label="إظهار كلمة المرور">إظهار</button>
+        </span>
+      </label>
+      <button class="primary-button full-button" type="submit">دخول إلى لوحة التحكم</button>
+      <p class="login-status" id="login-status" role="status"></p>
+    </form>
+  </section>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="admin-brand" href="index.html">
+      <img src="logo-mark.jpg" alt="">
+      <span><strong>المندوب الصغير</strong><small>لوحة الإدارة</small></span>
+    </a>
+
+    <nav class="admin-nav" aria-label="التنقل في لوحة التحكم">
+      <button class="nav-item active" type="button" data-page="overview"><span class="nav-icon">▦</span><span>نظرة عامة</span></button>
+      <button class="nav-item" type="button" data-page="requests"><span class="nav-icon">≡</span><span>الطلبات</span><b id="nav-request-count">0</b></button>
+      <button class="nav-item" type="button" data-page="services"><span class="nav-icon">◇</span><span>الخدمات والعروض</span></button>
+      <button class="nav-item" type="button" data-page="customers"><span class="nav-icon">○</span><span>العملاء</span></button>
+      <button class="nav-item" type="button" data-page="settings"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
+    </nav>
+
+    <a class="back-site" href="index.html"><span>↗</span> عرض الموقع</a>
+  </aside>
+
+  <div class="admin-shell">
+    <header class="topbar">
+      <button class="menu-button" id="menu-button" type="button" aria-label="فتح القائمة">☰</button>
+      <div>
+        <span class="topbar-kicker">لوحة التحكم</span>
+        <h1 id="page-title">نظرة عامة</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" type="button" aria-label="الإشعارات">♢<span class="notification-dot"></span></button>
+        <div class="profile">
+          <span class="profile-avatar">م</span>
+          <span><strong>مدير الموقع</strong><small>مسؤول عام</small></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="page active" id="page-overview">
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">≡</span><div><small>إجمالي الطلبات</small><strong id="total-requests">0</strong><em>جميع الطلبات المسجلة</em></div></article>
+          <article class="stat-card"><span class="stat-icon gold">◷</span><div><small>قيد المتابعة</small><strong id="pending-requests">0</strong><em>تحتاج إلى إجراء</em></div></article>
+          <article class="stat-card"><span class="stat-icon teal">✓</span><div><small>مكتملة هذا الشهر</small><strong id="completed-requests">0</strong><em>تمت بنجاح</em></div></article>
+          <article class="stat-card"><span class="stat-icon coral">QAR</span><div><small>قيمة الطلبات المفتوحة</small><strong id="open-value">0</strong><em>ريال قطري</em></div></article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel recent-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">آخر النشاطات</span><h2>الطلبات الحديثة</h2></div><button class="link-button" type="button" data-go="requests">عرض الكل ←</button></div>
+            <div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الخدمة</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="recent-table"></tbody></table></div>
+          </article>
+
+          <article class="panel status-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">تحليل سريع</span><h2>حالة الطلبات</h2></div></div>
+            <div class="status-chart">
+              <div class="chart-ring" id="status-ring"><span id="status-percent">0%</span></div>
+              <div class="status-legend" id="status-legend"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-requests">
+        <div class="page-toolbar">
+          <div class="search-box"><span>⌕</span><input id="request-search" type="search" placeholder="ابحث بالاسم أو رقم الطلب أو الهاتف"></div>
+          <div class="toolbar-actions">
+            <select id="status-filter" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option>جديد</option><option>قيد المتابعة</option><option>بانتظار الدفع</option><option>مكتمل</option><option>ملغي</option></select>
+            <button class="primary-button" id="add-request" type="button">+ طلب جديد</button>
+          </div>
+        </div>
+        <article class="panel">
+          <div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>رقم الهاتف</th><th>الخدمة</th><th>الحالة</th><th>القيمة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="requests-table"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-services">
+        <div class="page-toolbar"><div><span class="panel-kicker">إدارة المحتوى</span><h2 class="page-subtitle">الخدمات والعروض</h2></div><button class="primary-button" id="add-service" type="button">+ إضافة خدمة</button></div>
+        <div class="service-admin-grid" id="service-admin-grid"></div>
+      </section>
+
+      <section class="page" id="page-customers">
+        <article class="panel"><div class="panel-heading"><div><span class="panel-kicker">قاعدة العملاء</span><h2>قائمة العملاء</h2></div></div><div class="table-wrap"><table><thead><tr><th>العميل</th><th>رقم الهاتف</th><th>عدد الطلبات</th><th>آخر طلب</th></tr></thead><tbody id="customers-table"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <article class="panel settings-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">بيانات النشاط</span><h2>إعدادات الموقع</h2></div></div>
+          <form id="settings-form">
+            <div class="form-grid">
+              <label>اسم النشاط<input name="businessName" type="text" required></label>
+              <label>البريد الإلكتروني<input name="email" type="email" required></label>
+              <label>رقم واتساب<input name="whatsapp" type="tel" required></label>
+              <label>رقم الهاتف الثاني<input name="phone" type="tel"></label>
+              <label class="full">عنوان النشاط<input name="address" type="text"></label>
+            </div>
+            <button class="primary-button" type="submit">حفظ الإعدادات</button>
+            <p class="settings-status" id="settings-status" role="status"></p>
+          </form>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="request-modal" hidden>
+    <div class="modal-backdrop" data-close-request></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" data-close-request aria-label="إغلاق">×</button>
+      <span class="panel-kicker">بيانات الطلب</span><h2 id="request-modal-title">طلب جديد</h2>
+      <form id="request-form">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label>اسم العميل<input name="customer" type="text" required></label>
+          <label>رقم الهاتف<input name="phone" type="tel" required></label>
+          <label>نوع الخدمة<select name="service" required><option>تجهيز معاملة أو مستندات</option><option>متابعة إجراء أو طلب</option><option>تعبئة نموذج</option><option>حجز موعد</option><option>استفسار آخر</option></select></label>
+          <label>حالة الطلب<select name="status"><option>جديد</option><option>قيد المتابعة</option><option>بانتظار الدفع</option><option>مكتمل</option><option>ملغي</option></select></label>
+          <label>قيمة الطلب (QAR)<input name="value" type="number" min="0" value="0"></label>
+          <label>التاريخ<input name="date" type="date" required></label>
+          <label class="full">تفاصيل الطلب<textarea name="details" rows="3"></textarea></label>
+        </div>
+        <button class="primary-button full-button" type="submit">حفظ الطلب</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" id="service-modal" hidden>
+    <div class="modal-backdrop" data-close-service></div>
+    <section class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" data-close-service aria-label="إغلاق">×</button>
+      <span class="panel-kicker">بيانات الخدمة</span><h2 id="service-modal-title">خدمة جديدة</h2>
+      <form id="service-form">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label>اسم الخدمة<input name="name" type="text" required></label>
+          <label>السعر الافتراضي (اختياري)<input name="price" type="number" min="0"></label>
+          <label class="full">الوصف<textarea name="description" rows="4" required></textarea></label>
+          <label class="full">الحالة<select name="active"><option value="true">ظاهرة في الموقع</option><option value="false">مخفية</option></select></label>
+        </div>
+        <button class="primary-button full-button" type="submit">حفظ الخدمة</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>
